@@ -33,7 +33,7 @@ jobs:
     if: github.event_name == 'pull_request'
     uses: grovegs/workflows/.github/workflows/project-tests.yml@feat/unity-tests-on-hosted-runners
     with:
-      runs-on: ubuntu-latest
+      runs-on: macos-latest
       unity-project: sandbox/UnityApplication
       unity-plugin-projects: src/GroveGames.Logger/GroveGames.Logger.csproj
       unity-cache: true
