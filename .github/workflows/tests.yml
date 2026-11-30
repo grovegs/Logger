@@ -43,6 +43,5 @@ jobs:
     secrets:
       unity-email: ${{ secrets.UNITY_EMAIL }}
       unity-password: ${{ secrets.UNITY_PASSWORD }}
-      unity-license-key: ${{ secrets.UNITY_LICENSE_KEY }}
       client-id: ${{ secrets.CLIENT_ID }}
       app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
