@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>GroveGames.DeveloperTools</id>
+    <version>0.8.0</version>
+    <authors>Grove Games</authors>
+    <license type="file">LICENSE</license>
+    <licenseUrl>https://aka.ms/deprecateLicenseUrl</licenseUrl>
+    <icon>Icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/grovegs/DeveloperTools</projectUrl>
+    <description>In-app developer tools: an options model read from annotated fields and methods, with a UI Toolkit window for Unity</description>
+    <copyright>© 2026 Grove Games</copyright>
+    <tags>developer-tools debug cheats options unity</tags>
+    <repository type="git" url="https://github.com/grovegs/DeveloperTools" branch="refs/heads/main" commit="8cb958daf1221e002713607661159b35652fc5e1" />
+    <dependencies>
+      <group targetFramework="net10.0" />
+      <group targetFramework=".NETStandard2.1" />
+    </dependencies>
+  </metadata>
+</package>

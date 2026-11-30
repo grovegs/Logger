@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>GroveGames.Globalization</id>
+    <version>0.4.0</version>
+    <authors>Grove Games</authors>
+    <license type="file">LICENSE</license>
+    <licenseUrl>https://aka.ms/deprecateLicenseUrl</licenseUrl>
+    <icon>Icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/grovegs/Globalization</projectUrl>
+    <description>Compact numbers, percentages, durations and Roman numerals formatted without allocations for .NET and Unity</description>
+    <copyright>© 2026 Grove Games</copyright>
+    <tags>globalization formatting numbers duration unity</tags>
+    <repository type="git" url="https://github.com/grovegs/Globalization" branch="refs/heads/main" commit="6952adb64650f845d7019dcd433ef69654310436" />
+    <dependencies>
+      <group targetFramework="net10.0" />
+      <group targetFramework=".NETStandard2.1" />
+    </dependencies>
+  </metadata>
+</package>

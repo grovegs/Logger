@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>GroveGames.Input</id>
+    <version>0.3.0</version>
+    <authors>Grove Games</authors>
+    <license type="file">LICENSE</license>
+    <licenseUrl>https://aka.ms/deprecateLicenseUrl</licenseUrl>
+    <icon>Icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/grovegs/Input</projectUrl>
+    <description>Prioritized pointer and keyboard events with handled state for .NET and Unity</description>
+    <copyright>© 2026 Grove Games</copyright>
+    <tags>input pointer keyboard events unity</tags>
+    <repository type="git" url="https://github.com/grovegs/Input" branch="refs/heads/main" commit="fe05e8f94fc33cf77658a94cb7f774923873edd6" />
+    <dependencies>
+      <group targetFramework="net10.0" />
+      <group targetFramework=".NETStandard2.1" />
+    </dependencies>
+  </metadata>
+</package>

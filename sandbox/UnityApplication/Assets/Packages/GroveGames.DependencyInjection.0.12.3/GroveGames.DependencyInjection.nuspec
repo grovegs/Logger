@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>GroveGames.DependencyInjection</id>
+    <version>0.12.3</version>
+    <authors>Grove Games</authors>
+    <license type="file">LICENSE</license>
+    <licenseUrl>https://aka.ms/deprecateLicenseUrl</licenseUrl>
+    <icon>Icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/grovegs/DependencyInjection</projectUrl>
+    <description>A lightweight dependency injection framework developed by Grove Games for .NET, Unity and Godot</description>
+    <copyright>© 2026 Grove Games</copyright>
+    <tags>dependency-injection unity godot aot</tags>
+    <repository type="git" url="https://github.com/grovegs/DependencyInjection" branch="refs/heads/main" commit="f39fd4f641edc3461ef071e18e5c6257876feeab" />
+    <dependencies>
+      <group targetFramework="net8.0" />
+      <group targetFramework="net9.0" />
+      <group targetFramework="net10.0" />
+      <group targetFramework=".NETStandard2.1" />
+    </dependencies>
+  </metadata>
+</package>
