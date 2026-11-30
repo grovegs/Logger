@@ -31,65 +31,18 @@ jobs:
   test-unity:
     name: Test Unity
     if: github.event_name == 'pull_request'
-    runs-on: self-hosted
-
-    steps:
-      - name: 📂 Checkout Code
-        uses: actions/checkout@v7
-        with:
-          lfs: false
-
-      - name: 📦 Pull Git LFS Files
-        shell: bash
-        run: |
-          git lfs install --local
-          git lfs pull
-
-      - name: 🔑 Generate Package Token
-        id: package-token
-        uses: actions/create-github-app-token@v3
-        continue-on-error: true
-        with:
-          client-id: ${{ secrets.CLIENT_ID }}
-          private-key: ${{ secrets.APP_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
-          permission-contents: read
-
-      - name: 🔐 Authorize Private Git Packages
-        if: steps.package-token.outputs.token != ''
-        shell: bash
-        env:
-          PACKAGE_TOKEN: ${{ steps.package-token.outputs.token }}
-        run: |
-          {
-              echo "GIT_CONFIG_COUNT=1"
-              echo "GIT_CONFIG_KEY_0=url.https://x-access-token:${PACKAGE_TOKEN}@github.com/${GITHUB_REPOSITORY_OWNER}/.insteadOf"
-              echo "GIT_CONFIG_VALUE_0=https://github.com/${GITHUB_REPOSITORY_OWNER}/"
-          } >> "${GITHUB_ENV}"
-
-      - name: 🔧 Setup .NET
-        uses: grovegs/actions/.github/actions/setup-dotnet@v1.12.1
-        with:
-          global-json-file: global.json
-
-      - name: 🏗️ Build Core Plugin
-        shell: bash
-        run: dotnet build src/GroveGames.Logger/GroveGames.Logger.csproj -c Release -f netstandard2.1 -o sandbox/UnityApplication/Assets/Plugins
-
-      - name: 🎮 Setup Unity
-        uses: grovegs/actions/.github/actions/setup-unity@v1.12.1
-        with:
-          project: sandbox/UnityApplication
-          unity-path: /Volumes/External/Unity/Editor
-
-      - name: 🧪 Test Unity Project
-        uses: grovegs/actions/.github/actions/test-unity@v1.12.1
-        with:
-          project: sandbox/UnityApplication
-          unity-path: /Volumes/External/Unity/Editor
-          test-modes: EditMode
-          graphics: true
-          timeout: 1800
-          unity-email: ${{ secrets.UNITY_EMAIL }}
-          unity-password: ${{ secrets.UNITY_PASSWORD }}
-          unity-license-key: ${{ secrets.UNITY_LICENSE_KEY }}
+    uses: grovegs/workflows/.github/workflows/project-tests.yml@feat/unity-tests-on-hosted-runners
+    with:
+      runs-on: ubuntu-latest
+      unity-project: sandbox/UnityApplication
+      unity-plugin-projects: src/GroveGames.Logger/GroveGames.Logger.csproj
+      unity-cache: true
+      unity-test-modes: EditMode
+      unity-test-timeout: 1800
+      global-json-file: global.json
+    secrets:
+      unity-email: ${{ secrets.UNITY_EMAIL }}
+      unity-password: ${{ secrets.UNITY_PASSWORD }}
+      unity-license-key: ${{ secrets.UNITY_LICENSE_KEY }}
+      client-id: ${{ secrets.CLIENT_ID }}
+      app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
