@@ -1,6 +1,6 @@
 {
   "name": "com.grovegames.logger",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "displayName": "GroveGames.Logger",
   "description": "High-performance, zero-allocation logging library for .NET, Unity, and Godot",
   "unity": "6000.7",
