@@ -3,7 +3,7 @@
   "version": "0.13.0",
   "displayName": "GroveGames.Logger",
   "description": "High-performance, zero-allocation logging library for .NET, Unity, and Godot",
-  "unity": "2021.3",
+  "unity": "6000.7",
   "documentationUrl": "https://github.com/grovegs/Logger",
   "changelogUrl": "https://github.com/grovegs/Logger/releases",
   "licensesUrl": "https://github.com/grovegs/Logger/blob/main/LICENSE",
