@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Buffers;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace GroveGames.Logger.Unity
 {
+    [NoAutoStaticsCleanup]
     public sealed class ConsoleLogProcessor : ILogProcessor
     {
         private const int StackBufferSize = 1024;

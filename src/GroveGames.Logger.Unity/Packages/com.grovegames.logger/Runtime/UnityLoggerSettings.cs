@@ -1,7 +1,9 @@
-﻿using UnityEngine;
+﻿using Unity.Scripting.LifecycleManagement;
+using UnityEngine;
 
 namespace GroveGames.Logger.Unity
 {
+    [NoAutoStaticsCleanup]
     public sealed class UnityLoggerSettings : ScriptableObject, ILoggerSettings
     {
         public const string ConfigName = "com.grovegames.logger.settings";
