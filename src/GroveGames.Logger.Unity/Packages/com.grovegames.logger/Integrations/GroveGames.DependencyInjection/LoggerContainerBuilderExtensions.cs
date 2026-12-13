@@ -11,7 +11,8 @@ namespace GroveGames.Logger.Unity
     {
         public static IContainerBuilder AddLogger(this IContainerBuilder builder)
         {
-            return builder.AddLogger(UnityLoggerSettings.GetOrCreate().MinLogLevel, true);
+            var settings = UnityLoggerSettings.GetOrCreate();
+            return builder.AddLogger(settings.MinLogLevel, settings.IsConsoleEnabled);
         }
 
         public static IContainerBuilder AddLogger(this IContainerBuilder builder, LogLevel minimumLevel, bool isConsoleEnabled)

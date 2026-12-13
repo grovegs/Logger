@@ -212,11 +212,20 @@ Configure logger settings via Edit → Project Settings → GroveGames → Logge
 | Setting                 | Type       | Default       | Description                                |
 | ----------------------- | ---------- | ------------- | ------------------------------------------ |
 | `Min Log Level`         | `LogLevel` | `Information` | Minimum level for log output               |
+| `Console Enabled`       | `bool`     | `true`        | `AddLogger()` writes to the console        |
 | `Max File Count`        | `int`      | `10`          | Maximum number of log files to retain      |
 | `File Folder Name`      | `string`   | `"logs"`      | Folder name for log files                  |
 | `File Buffer Size`      | `int`      | `8192`        | Buffer size in bytes for file operations   |
 | `File Channel Capacity` | `int`      | `1000`        | Entries that wait while the writer is busy |
 | `History Capacity`      | `int`      | `1000`        | Entries kept by `AddLogHistory`            |
+
+#### Settings per build profile
+
+A build profile can carry its own copy of the settings, for example `Debug` level for development builds or no console output for production builds. Under Project Settings > GroveGames > Logger, the Build Profile Overrides section lists the project's build profiles: add an override to a profile and edit its values there.
+
+- A build made with a profile uses that profile's override. A profile without one uses the settings above.
+- In the editor, the active profile's override is used.
+- The override is stored inside the build profile asset.
 
 For custom configurations or DI scenarios, pass settings directly:
 
@@ -233,7 +242,7 @@ With [GroveGames.DependencyInjection](https://github.com/grovegs/DependencyInjec
 builder.AddLogger();
 ```
 
-`AddLogger()` registers `ILogger` with the minimum level from `UnityLoggerSettings`, console output, file output and the Unity log source. To decide per environment, pass the level and whether to write to the console, for example with GroveGames.Platform's `UnityEnvironment`:
+`AddLogger()` registers `ILogger` with the minimum level and console output from `UnityLoggerSettings`, file output and the Unity log source. When they differ per build, add an override to the build profile (see Settings per build profile). To decide in code, pass the level and whether to write to the console, for example with GroveGames.Platform's `UnityEnvironment`:
 
 ```csharp
 builder.AddLogger(UnityEnvironment.IsEditor ? LogLevel.Debug : LogLevel.Information, isConsoleEnabled: !UnityEnvironment.IsProduction);

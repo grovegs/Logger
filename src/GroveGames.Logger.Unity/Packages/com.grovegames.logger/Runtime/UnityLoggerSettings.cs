@@ -11,6 +11,7 @@ namespace GroveGames.Logger.Unity
         private static UnityLoggerSettings? s_instance;
 
         [SerializeField] private LogLevel _minLogLevel = LogLevel.Information;
+        [SerializeField] private bool _isConsoleEnabled = true;
         [SerializeField] private int _maxFileCount = 10;
         [SerializeField] private string _fileFolderName = "logs";
         [SerializeField] private int _fileBufferSize = 8192;
@@ -18,6 +19,7 @@ namespace GroveGames.Logger.Unity
         [SerializeField] private int _historyCapacity = 1000;
 
         public LogLevel MinLogLevel => _minLogLevel;
+        public bool IsConsoleEnabled => _isConsoleEnabled;
         public int MaxFileCount => _maxFileCount;
         public string FileFolderName => _fileFolderName;
         public int FileBufferSize => _fileBufferSize;
@@ -27,6 +29,13 @@ namespace GroveGames.Logger.Unity
         public static UnityLoggerSettings GetOrCreate()
         {
 #if UNITY_EDITOR
+            var profileSettings = UnityEditor.Build.Profile.BuildProfile.GetActiveComponent<UnityLoggerSettings>();
+
+            if (profileSettings != null)
+            {
+                return profileSettings;
+            }
+
             if (UnityEditor.EditorBuildSettings.TryGetConfigObject(ConfigName, out UnityLoggerSettings settings) && settings != null)
             {
                 return settings;
