@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
+using UnityEditor.Build.Profile;
 using UnityEngine;
 
 namespace GroveGames.Logger.Unity.Editor
@@ -32,6 +33,29 @@ namespace GroveGames.Logger.Unity.Editor
             return settings;
         }
 
+        public static UnityLoggerSettings? GetOverride(BuildProfile profile)
+        {
+            return profile.GetComponent<UnityLoggerSettings>();
+        }
+
+        public static UnityLoggerSettings AddOverride(BuildProfile profile)
+        {
+            var settings = profile.CreateComponent<UnityLoggerSettings>();
+            EditorUtility.CopySerialized(GetOrCreate(), settings);
+            settings.name = nameof(UnityLoggerSettings);
+            EditorUtility.SetDirty(settings);
+            EditorUtility.SetDirty(profile);
+            AssetDatabase.SaveAssetIfDirty(profile);
+            return settings;
+        }
+
+        public static void RemoveOverride(BuildProfile profile)
+        {
+            profile.RemoveComponent<UnityLoggerSettings>();
+            EditorUtility.SetDirty(profile);
+            AssetDatabase.SaveAssetIfDirty(profile);
+        }
+
         private static UnityLoggerSettings LoadOrCreate()
         {
             CreateFolder();
@@ -53,7 +77,7 @@ namespace GroveGames.Logger.Unity.Editor
             return AssetDatabase.LoadAssetAtPath<UnityLoggerSettings>(AssetPath);
         }
 
-        private static void Preload(UnityLoggerSettings settings)
+        public static void Preload(UnityLoggerSettings settings)
         {
             var preloaded = PlayerSettings.GetPreloadedAssets();
             var assets = new List<Object>(preloaded.Length + 1);
