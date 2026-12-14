@@ -93,7 +93,6 @@ namespace GroveGames.Logger.Unity.DeveloperTools
             _list.style.minHeight = DeveloperToolsStyle.RowHeight * MinimumVisibleRows;
             _list.style.backgroundColor = DeveloperToolsStyle.SurfaceColor;
             DeveloperToolsStyle.SetBorderRadius(_list.style, DeveloperToolsStyle.CornerRadius);
-            _list.style.overflow = Overflow.Hidden;
             _list.selectionChanged += HandleSelectionChanged;
             Root.Add(_list);
 
