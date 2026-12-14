@@ -8,9 +8,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-      <PackageReference Include="ZLogger" Version="2.5.9" />
+      <PackageReference Include="ZLogger" Version="2.6.2" />
       <ProjectReference Include="..\..\src\GroveGames.Logger\GroveGames.Logger.csproj" />
-    <PackageReference Include="BenchmarkDotNet" Version="0.14.0" />
+    <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
   </ItemGroup>
 
 </Project>
