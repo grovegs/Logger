@@ -76,6 +76,8 @@ namespace GroveGames.Logger.Unity.DeveloperTools
             search.RegisterValueChangedCallback(HandleSearchChanged);
             DeveloperToolsStyle.StyleInput(search);
             search.style.marginRight = DeveloperToolsStyle.Spacing;
+            search.style.flexShrink = 1f;
+            search.style.minWidth = 0f;
             toolbar.Add(search);
             var clear = DeveloperToolsStyle.CreateButton("Clear", HandleClearClicked);
             clear.style.marginRight = 0f;
