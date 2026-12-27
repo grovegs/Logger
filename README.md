@@ -149,7 +149,7 @@ Other values are formatted with `ToString`, which allocates; enums box on every 
 
 ## Unity
 
-There are two installation steps required to use it in Unity.
+There are three installation steps required to use it in Unity.
 
 1. Install `GroveGames.Logger` from NuGet using [NuGetForUnity](https://github.com/GlitchEnzo/NuGetForUnity). Open Window from NuGet → Manage NuGet Packages, search "GroveGames.Logger" and press Install.
 
@@ -278,7 +278,7 @@ With [GroveGames.DeveloperTools](https://github.com/grovegs/DeveloperTools) inst
 Install via NuGet:
 
 ```bash
-dotnet add package GroveGames.Logger.Godot
+dotnet add package GroveGames.Logger
 ```
 
 Download the Godot addon from the [latest release](https://github.com/grovegs/Logger/releases/latest) and extract it to your project's `addons` folder. Enable the addon in Project Settings → Plugins.
