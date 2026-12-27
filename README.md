@@ -1,13 +1,11 @@
 # GroveGames.Logger
 
-A high-performance, zero-allocation logging library for .NET, Unity, and Godot with Native AOT support. Built for game development scenarios where performance is critical.
+Zero-allocation logging in C# for Unity, Godot and .NET, with log files, rotation and Native AOT support.
 
 [![Build Status](https://github.com/grovegs/Logger/actions/workflows/release.yml/badge.svg)](https://github.com/grovegs/Logger/actions/workflows/release.yml)
 [![Checks](https://github.com/grovegs/Logger/actions/workflows/checks.yml/badge.svg)](https://github.com/grovegs/Logger/actions/workflows/checks.yml)
-[![Latest Release](https://img.shields.io/github/v/release/grovegs/Logger)](https://github.com/grovegs/Logger/releases/latest)
 [![NuGet](https://img.shields.io/nuget/v/GroveGames.Logger)](https://www.nuget.org/packages/GroveGames.Logger)
-
----
+[![Latest Release](https://img.shields.io/github/v/release/grovegs/Logger)](https://github.com/grovegs/Logger/releases/latest)
 
 ## Features
 
@@ -379,8 +377,6 @@ public partial class GameManager : Node
 4. **Batched Writing**: Reduces I/O operations by batching multiple log entries
 5. **Native AOT**: Full compatibility with ahead-of-time compilation
 
----
-
 ## Agent Skills
 
 The package ships an agent skill, `grovegames-logger`, with the rules for game code that uses it.
@@ -395,13 +391,9 @@ The package ships an agent skill, `grovegames-logger`, with the rules for game c
 dotnet test
 ```
 
----
-
 ## Contributing
 
 Contributions are welcome. Please read the [contribution guide](https://github.com/grovegs/.github/blob/main/CONTRIBUTING.md) first.
-
----
 
 ## License
 
