@@ -1,13 +1,11 @@
 # GroveGames.Logger
 
-A high-performance, zero-allocation logging library for .NET, Unity, and Godot with Native AOT support. Built for game development scenarios where performance is critical.
+Zero-allocation logging in C# for Unity, Godot and .NET, with log files, rotation and Native AOT support.
 
 [![Build Status](https://github.com/grovegs/Logger/actions/workflows/release.yml/badge.svg)](https://github.com/grovegs/Logger/actions/workflows/release.yml)
 [![Checks](https://github.com/grovegs/Logger/actions/workflows/checks.yml/badge.svg)](https://github.com/grovegs/Logger/actions/workflows/checks.yml)
-[![Latest Release](https://img.shields.io/github/v/release/grovegs/Logger)](https://github.com/grovegs/Logger/releases/latest)
 [![NuGet](https://img.shields.io/nuget/v/GroveGames.Logger)](https://www.nuget.org/packages/GroveGames.Logger)
-
----
+[![Latest Release](https://img.shields.io/github/v/release/grovegs/Logger)](https://github.com/grovegs/Logger/releases/latest)
 
 ## Features
 
@@ -151,7 +149,7 @@ Other values are formatted with `ToString`, which allocates; enums box on every 
 
 ## Unity
 
-There are two installation steps required to use it in Unity.
+There are three installation steps required to use it in Unity.
 
 1. Install `GroveGames.Logger` from NuGet using [NuGetForUnity](https://github.com/GlitchEnzo/NuGetForUnity). Open Window from NuGet → Manage NuGet Packages, search "GroveGames.Logger" and press Install.
 
@@ -280,7 +278,7 @@ With [GroveGames.DeveloperTools](https://github.com/grovegs/DeveloperTools) inst
 Install via NuGet:
 
 ```bash
-dotnet add package GroveGames.Logger.Godot
+dotnet add package GroveGames.Logger
 ```
 
 Download the Godot addon from the [latest release](https://github.com/grovegs/Logger/releases/latest) and extract it to your project's `addons` folder. Enable the addon in Project Settings → Plugins.
@@ -379,8 +377,6 @@ public partial class GameManager : Node
 4. **Batched Writing**: Reduces I/O operations by batching multiple log entries
 5. **Native AOT**: Full compatibility with ahead-of-time compilation
 
----
-
 ## Agent Skills
 
 The package ships an agent skill, `grovegames-logger`, with the rules for game code that uses it.
@@ -389,27 +385,18 @@ The package ships an agent skill, `grovegames-logger`, with the rules for game c
 - **Godot:** the addon's `skills` folder.
 - **.NET:** `skills/grovegames-logger/SKILL.md` in the NuGet package.
 
-## Testing
-
-Run tests:
+## Development
 
 ```bash
 dotnet test
 ```
 
----
-
 ## Contributing
 
-Contributions are welcome! Please:
-
-1. Fork the repository
-2. Create a feature branch
-3. Write tests for new functionality
-4. Submit a pull request
-
----
+Contributions are welcome. Please read the [contribution guide](https://github.com/grovegs/.github/blob/main/CONTRIBUTING.md) first.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Copyright © Grove Games. GroveGames.Logger is open source under the [MIT license](LICENSE).
+
+[![Grove Games](https://raw.githubusercontent.com/grovegs/.github/main/images/grove-games.svg)](https://grove.gs)

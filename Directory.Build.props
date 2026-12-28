@@ -26,8 +26,8 @@
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageIcon>Icon.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <Description>High-performance, zero-allocation logging library for .NET, Unity, and Godot</Description>
-    <PackageTags>logger;logging;performance;zero-allocation;unity;godot;aot</PackageTags>
+    <Description>Zero-allocation logging in C# for Unity, Godot and .NET, with log files, rotation and Native AOT support.</Description>
+    <PackageTags>logging;logger;native-aot;unity;godot;gamedev</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>
