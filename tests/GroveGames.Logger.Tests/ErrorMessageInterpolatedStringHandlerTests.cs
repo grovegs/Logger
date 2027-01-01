@@ -1,4 +1,4 @@
-﻿using GroveGames.Logger.Testing;
+using GroveGames.Logger.Testing;
 
 namespace GroveGames.Logger.Tests;
 

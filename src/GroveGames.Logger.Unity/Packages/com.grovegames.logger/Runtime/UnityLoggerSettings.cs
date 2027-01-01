@@ -1,4 +1,4 @@
-﻿using Unity.Scripting.LifecycleManagement;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace GroveGames.Logger.Unity
