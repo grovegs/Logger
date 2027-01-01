@@ -1,4 +1,4 @@
-﻿namespace GroveGames.Logger;
+namespace GroveGames.Logger;
 
 public interface IStreamWriter : IDisposable
 {
