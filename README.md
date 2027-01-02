@@ -1,6 +1,6 @@
 # GroveGames.Logger
 
-Zero-allocation logging in C# for Unity, Godot and .NET, with log files, rotation and Native AOT support.
+Fast logging that creates no garbage, with log files, rotation and Native AOT support. C# for Unity, Godot and .NET.
 
 [![Build Status](https://github.com/grovegs/Logger/actions/workflows/release.yml/badge.svg)](https://github.com/grovegs/Logger/actions/workflows/release.yml)
 [![Checks](https://github.com/grovegs/Logger/actions/workflows/checks.yml/badge.svg)](https://github.com/grovegs/Logger/actions/workflows/checks.yml)

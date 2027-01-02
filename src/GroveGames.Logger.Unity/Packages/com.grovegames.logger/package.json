@@ -2,7 +2,7 @@
   "name": "com.grovegames.logger",
   "version": "0.15.3",
   "displayName": "GroveGames.Logger",
-  "description": "High-performance, zero-allocation logging library for .NET, Unity, and Godot",
+  "description": "Fast logging that creates no garbage, with log files, rotation and Native AOT support. C# for Unity, Godot and .NET.",
   "unity": "6000.7",
   "documentationUrl": "https://github.com/grovegs/Logger",
   "changelogUrl": "https://github.com/grovegs/Logger/releases",
